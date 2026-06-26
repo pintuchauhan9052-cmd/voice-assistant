@@ -1,0 +1,75 @@
+import webbrowser
+import wikipedia
+import pywhatkit
+import datetime
+import os
+import requests
+
+from assistant import speak, listen
+
+while True:
+
+    command = listen()
+
+    if "hello" in command:
+        speak("Hello, how can I help you?")
+
+    elif "your name" in command:
+        speak("I am your AI Voice Assistant.")
+
+    elif "time" in command:
+        time = datetime.datetime.now().strftime("%I:%M %p")
+        speak(time)
+
+    elif "date" in command:
+        today = datetime.date.today()
+        speak(str(today))
+
+    elif "youtube" in command:
+        speak("Opening YouTube")
+        webbrowser.open("https://youtube.com")
+
+    elif "google" in command:
+        speak("Opening Google")
+        webbrowser.open("https://google.com")
+
+    elif "gmail" in command:
+        webbrowser.open("https://gmail.com")
+
+    elif "search" in command:
+        search = command.replace("search","")
+        webbrowser.open(f"https://google.com/search?q={search}")
+
+    elif "wikipedia" in command:
+        topic = command.replace("wikipedia","")
+        result = wikipedia.summary(topic, sentences=2)
+        speak(result)
+
+    elif "play" in command:
+        song = command.replace("play","")
+        speak("Playing " + song)
+        pywhatkit.playonyt(song)
+
+    elif "notepad" in command:
+        os.system("notepad")
+
+    elif "calculator" in command:
+        os.system("calc")
+
+    elif "weather" in command:
+
+        city="Delhi"
+
+        api="YOUR_API_KEY"
+
+        url=f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={api}&units=metric"
+
+        data=requests.get(url).json()
+
+        temp=data["main"]["temp"]
+
+        speak(f"Current temperature is {temp} degree Celsius")
+
+    elif "exit" in command or "stop" in command:
+        speak("Goodbye")
+        break
